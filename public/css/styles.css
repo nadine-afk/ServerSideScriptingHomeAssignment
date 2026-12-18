@@ -1,0 +1,295 @@
+/* Colours used on the whole site */
+:root {
+    --red: #ee4e34;
+    --page: #111111;
+    --panel: #1c1c1c;
+    --line: #333333;
+    --grey: #a3a3a3;
+}
+
+body {
+    background: var(--page);
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.accent {
+    color: var(--red);
+}
+
+/* Header */
+.site-header {
+    background: linear-gradient(135deg, #000000, #1a1a1a);
+    border-bottom: 4px solid var(--red);
+    padding: 2.25rem 1rem;
+}
+
+.site-header h1 {
+    font-size: clamp(1.75rem, 5vw, 2.9rem);
+    letter-spacing: 2px;
+}
+
+.site-header p {
+    color: var(--grey);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    margin: 0;
+}
+
+/* Navbar */
+.site-nav {
+    background: var(--panel);
+    padding: 0 1rem;
+}
+
+.site-nav .navbar-brand {
+    font-size: 1.6rem;
+}
+
+.site-nav .nav-link {
+    color: #eeeeee;
+    font-weight: bold;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    padding: 1rem !important;
+    border-bottom: 3px solid transparent;
+}
+
+.site-nav .nav-link:hover {
+    color: var(--red);
+}
+
+.site-nav .nav-link.active {
+    color: var(--red);
+    border-bottom-color: var(--red);
+}
+
+.admin-label {
+    color: var(--grey);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    align-self: center;
+    border-left: 1px solid #555555;
+    margin-left: 0.5rem;
+    padding: 0.25rem 0.5rem;
+}
+
+/* Boxes */
+.panel {
+    background: var(--panel);
+    border-top: 4px solid var(--red);
+    border-radius: 12px;
+    padding: 1.75rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.form-panel {
+    max-width: 540px;
+}
+
+.panel-title {
+    text-align: center;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+}
+
+/* Category cards on the Home page */
+.category-card {
+    padding: 1rem;
+}
+
+.category-card h2 {
+    font-size: 1rem;
+    font-weight: bold;
+    margin: 0.75rem 0 0;
+}
+
+.category-card img,
+.category-card .no-image {
+    width: 100%;
+    height: 100px;
+    border-radius: 8px;
+}
+
+/* The bike photos have a white background, so show the whole bike on white */
+.category-card img {
+    object-fit: contain;
+    background: #ffffff;
+    padding: 6px;
+}
+
+.category-card p {
+    color: var(--grey);
+    font-size: 0.8rem;
+    margin: 0.25rem 0 0;
+}
+
+/* Shown when a bike has no picture */
+.no-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--grey);
+    font-size: 0.85rem;
+    background: repeating-linear-gradient(45deg, #262626 0 14px, #2e2e2e 14px 28px);
+}
+
+/* Forms */
+.form-label {
+    color: var(--grey);
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.form-control,
+.form-select,
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--page);
+    border: 2px solid var(--line);
+    color: #ffffff;
+    color-scheme: dark;
+}
+
+/* A light arrow, because the normal Bootstrap one is too dark here */
+.form-select {
+    --bs-form-select-bg-img: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23a3a3a3' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(238, 78, 52, 0.25);
+}
+
+.form-control::placeholder {
+    color: #8a8a8a;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: #ff6b5e;
+}
+
+.invalid-feedback {
+    color: #ff7b6b;
+}
+
+.btn-brutal,
+.btn-brutal:active {
+    background: var(--red) !important;
+    color: #ffffff !important;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.65rem 1rem;
+}
+
+.btn-brutal:hover {
+    background: #d43f27 !important;
+    color: #ffffff;
+}
+
+/* Gallery */
+.gallery-carousel {
+    max-width: 860px;
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.gallery-carousel img,
+.gallery-carousel .no-image {
+    width: 100%;
+    height: clamp(300px, 50vw, 480px);
+}
+
+/* The space at the bottom keeps the bike above the text */
+.gallery-carousel img {
+    object-fit: contain;
+    background: #ffffff;
+    padding: 1rem 1rem 8.5rem;
+}
+
+.gallery-carousel .carousel-caption {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 1rem 1rem 2.5rem;
+    background: var(--panel);
+    border-top: 3px solid var(--red);
+}
+
+.gallery-carousel .carousel-caption h3 {
+    font-size: 1.4rem;
+}
+
+/* Round dots, the active one is red */
+.gallery-carousel .carousel-indicators {
+    margin-bottom: 0.5rem;
+}
+
+.gallery-carousel .carousel-indicators button {
+    width: 10px;
+    height: 10px;
+    border: 0;
+    border-radius: 50%;
+}
+
+.gallery-carousel .carousel-indicators .active {
+    background-color: var(--red);
+}
+
+/* Round dark buttons so the arrows show on the white photos */
+.gallery-carousel .carousel-control-prev,
+.gallery-carousel .carousel-control-next {
+    width: 64px;
+    bottom: 120px;
+    opacity: 1;
+}
+
+.gallery-carousel .carousel-control-prev-icon,
+.gallery-carousel .carousel-control-next-icon {
+    width: 42px;
+    height: 42px;
+    background-color: #111111;
+    background-size: 45%;
+    border-radius: 50%;
+}
+
+.bike-badge {
+    background: #333333;
+    margin-right: 0.5rem;
+}
+
+/* Footer */
+.site-footer {
+    background: var(--panel);
+    border-top: 3px solid var(--red);
+    color: var(--grey);
+    font-size: 0.85rem;
+    padding: 1.25rem;
+}
+
+.site-footer strong {
+    color: #ffffff;
+}
+
+@media (max-width: 991px) {
+    .admin-label {
+        align-self: flex-start;
+        border-left: 0;
+        margin-left: 0;
+        padding: 0.75rem 1rem 0;
+    }
+}
