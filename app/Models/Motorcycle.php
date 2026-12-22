@@ -8,4 +8,18 @@ use Illuminate\Database\Eloquent\Model;
 class Motorcycle extends Model
 {
     use HasFactory;
+
+    protected $fillable = ['category_id', 'name', 'price', 'image', 'description'];
+
+    //each motorcycle belongs to one category
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    //one motorcycle has many orders
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
 }
