@@ -9,13 +9,13 @@
         @foreach ($categories as $category)
             <div class="col">
                 <div class="panel category-card text-center h-100">
-                    @if ($category['image'])
-                        <img src="{{ asset('images/' . $category['image']) }}" alt="{{ $category['name'] }}">
+                    @if ($category->motorcycles->first())
+                        <img src="{{ asset('images/' . $category->motorcycles->first()->image) }}" alt="{{ $category->name }}">
                     @else
                         <div class="no-image">No image yet</div>
                     @endif
-                    <h2>{{ $category['name'] }}</h2>
-                    <p>{{ $category['motorcycles_count'] }} {{ Str::plural('bike', $category['motorcycles_count']) }}</p>
+                    <h2>{{ $category->name }}</h2>
+                    <p>{{ $category->motorcycles_count }} {{ Str::plural('bike', $category->motorcycles_count) }}</p>
                 </div>
             </div>
         @endforeach
