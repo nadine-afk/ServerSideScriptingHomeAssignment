@@ -10,7 +10,7 @@ class CategoryController extends Controller
     //shows all the categories
     public function index()
     {
-        $categories = Category::all();
+        $categories = Category::withCount('motorcycles')->get();
         return view('categories.index', compact('categories'));
     }
     

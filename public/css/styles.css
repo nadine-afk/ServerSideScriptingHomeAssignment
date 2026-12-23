@@ -293,3 +293,17 @@ main {
         padding: 0.75rem 1rem 0;
     }
 }
+
+/* Admin tables */
+.admin-table {
+    --bs-table-bg: var(--panel);
+    --bs-table-striped-bg: #232323;
+    border-top: 4px solid var(--red);
+}
+
+.admin-table th {
+    color: var(--red);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}

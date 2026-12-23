@@ -32,11 +32,11 @@
                     <li class="nav-item"><a class="nav-link @if (request()->routeIs('gallery')) active @endif" href="{{ route('gallery') }}">Gallery</a></li>
                     <li class="nav-item"><a class="nav-link @if (request()->routeIs('contact')) active @endif" href="{{ route('contact') }}">Contact</a></li>
 
-                    {{-- Change each # to a route when the admin pages are ready --}}
+                    <!--Admin-->
                     <li class="nav-item admin-label">Admin:</li>
                     <li class="nav-item"><a class="nav-link" href="#">Orders</a></li>
                     <li class="nav-item"><a class="nav-link" href="#">Motorcycles</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link @if (request()->routeIs('categories.*')) active @endif" href="{{ route('categories.index') }}">Categories</a></li>
                 </ul>
             </div>
         </div>
