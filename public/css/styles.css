@@ -307,3 +307,21 @@ main {
     letter-spacing: 1px;
     text-transform: uppercase;
 }
+
+/* Small bike pictures in the admin table */
+.thumb {
+    width: 80px;
+    height: 54px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 6px;
+    font-size: 0.7rem;
+}
+
+.filter-bar {
+    padding: 1rem 1.25rem;
+}
+
+.filter-bar .form-select {
+    min-width: 200px;
+}

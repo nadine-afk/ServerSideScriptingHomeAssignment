@@ -35,7 +35,7 @@
                     <!--Admin-->
                     <li class="nav-item admin-label">Admin:</li>
                     <li class="nav-item"><a class="nav-link" href="#">Orders</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Motorcycles</a></li>
+                    <li class="nav-item"><a class="nav-link @if (request()->routeIs('motorcycles.*')) active @endif" href="{{ route('motorcycles.index') }}">Motorcycles</a></li>
                     <li class="nav-item"><a class="nav-link @if (request()->routeIs('categories.*')) active @endif" href="{{ route('categories.index') }}">Categories</a></li>
                 </ul>
             </div>
