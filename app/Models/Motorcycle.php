@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Motorcycle extends Model
 {
@@ -21,5 +22,17 @@ class Motorcycle extends Model
     public function orders()
     {
         return $this->hasMany(Order::class);
+    }
+
+    public function getRouteKeyName()
+    {
+        return 'url_name';
+    }
+
+    protected static function booted()
+    {
+        static::saving(function($model){
+            $model->url_name = Str::slug($model->name);
+        });
     }
 }

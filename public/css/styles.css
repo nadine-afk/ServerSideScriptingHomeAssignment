@@ -293,3 +293,35 @@ main {
         padding: 0.75rem 1rem 0;
     }
 }
+
+/* Admin tables */
+.admin-table {
+    --bs-table-bg: var(--panel);
+    --bs-table-striped-bg: #232323;
+    border-top: 4px solid var(--red);
+}
+
+.admin-table th {
+    color: var(--red);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Small bike pictures in the admin table */
+.thumb {
+    width: 80px;
+    height: 54px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 6px;
+    font-size: 0.7rem;
+}
+
+.filter-bar {
+    padding: 1rem 1.25rem;
+}
+
+.filter-bar .form-select {
+    min-width: 200px;
+}
