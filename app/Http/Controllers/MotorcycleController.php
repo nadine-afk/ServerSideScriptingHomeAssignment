@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Motorcycle;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class MotorcycleController extends Controller
 {
@@ -28,8 +29,11 @@ class MotorcycleController extends Controller
         }
 
         $motorcycles = Motorcycle::with('category')
+            //?category=sportbike shows only the bikes in that category
             ->when($request->filled('category'), function ($query) use ($request) {
-                $query->where('category_id', $request->query('category'));
+                $query->whereHas('category', function ($query) use ($request) {
+                    $query->where('url_name', $request->query('category'));
+                });
             })
             ->orderBy($this->sorts[$sort][0], $this->sorts[$sort][1])
             ->get();
@@ -70,7 +74,7 @@ class MotorcycleController extends Controller
     //checks and saves the changes
     public function update(Request $request, Motorcycle $motorcycle)
     {
-        $data = $this->validateMotorcycle($request);
+        $data = $this->validateMotorcycle($request, $motorcycle);
 
         //only change the picture if a new one was chosen
         if ($request->hasFile('image')) {
@@ -97,11 +101,12 @@ class MotorcycleController extends Controller
     }
 
     //the same checks for adding and editing
-    private function validateMotorcycle(Request $request)
+    private function validateMotorcycle(Request $request, $motorcycle = null)
     {
         return $request->validate([
             'category_id' => 'required|exists:categories,id',
-            'name' => 'required|string|max:100',
+            //each bike needs its own name, because its URL is made from it
+            'name' => ['required', 'string', 'max:100', Rule::unique('motorcycles', 'name')->ignore($motorcycle)],
             'price' => 'required|numeric|min:1|max:1000000',
             'description' => 'nullable|string|max:1000',
             'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',

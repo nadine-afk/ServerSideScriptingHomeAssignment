@@ -9,14 +9,14 @@
         <a class="btn btn-brutal" href="{{ route('motorcycles.create') }}">+ Add Motorcycle</a>
     </div>
 
-    {{-- Filter and sort. GET puts the choices in the URL, e.g. /motorcycles?category=1&sort=price_low --}}
+    {{-- Filter and sort. GET puts the choices in the URL, e.g. /motorcycles?category=sportbike&sort=price_low --}}
     <form class="panel filter-bar d-flex flex-wrap gap-3 align-items-end mb-4" action="{{ route('motorcycles.index') }}" method="GET">
         <div>
             <label class="form-label" for="category">Category</label>
             <select class="form-select" id="category" name="category">
                 <option value="">All categories</option>
                 @foreach ($categories as $category)
-                    <option value="{{ $category->id }}" @selected(request('category') == $category->id)>{{ $category->name }}</option>
+                    <option value="{{ $category->url_name }}" @selected(request('category') == $category->url_name)>{{ $category->name }}</option>
                 @endforeach
             </select>
         </div>
