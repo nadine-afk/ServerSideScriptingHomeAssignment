@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use Barryvdh\DomPDF\Facade\Pdf;
+
 use Illuminate\Http\Request;
 use App\Models\Order;
 use App\Models\Motorcycle;
@@ -44,6 +46,15 @@ class OrderController extends Controller
         $order->update($data);
 
         return redirect()->route('orders.index')->with('success', 'Order updated.');
+    }
+
+    //pdf invoice for one order and downloads it
+    public function invoice(Order $order){
+        $order->load('motorcycle.category');
+
+        $pdf = Pdf::loadView('orders.invoice', compact('order'));
+
+        return $pdf->download('invoice-' . $order->id . '.pdf');
     }
 
     //deletes an order
