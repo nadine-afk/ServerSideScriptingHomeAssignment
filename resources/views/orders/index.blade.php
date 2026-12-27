@@ -33,6 +33,7 @@
                         <td class="accent fw-bold">€{{ number_format($order->total_price, 2) }}</td>
                         <td>{{ $order->created_at->format('d/m/Y') }}</td>
                         <td class="text-end text-nowrap">
+                            <a class="btn btn-sm btn-outline-warning" href="{{ route('orders.invoice', $order) }}">Invoice</a>
                             <a class="btn btn-sm btn-outline-light" href="{{ route('orders.edit', $order) }}">Edit</a>
 
                             <form class="d-inline" action="{{ route('orders.destroy', $order) }}" method="POST"
