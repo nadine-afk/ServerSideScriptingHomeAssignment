@@ -21,6 +21,7 @@ use App\Http\Controllers\OrderController;
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/gallery', [PageController::class, 'gallery'])->name('gallery');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+Route::post('/contact', [PageController::class, 'sendContact'])->name('contact.send');
 
 //Category page
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');

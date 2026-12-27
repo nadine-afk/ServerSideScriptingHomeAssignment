@@ -32,4 +32,18 @@ class PageController extends Controller
     {
         return view('contact');
     }
+
+    //check the contact form
+    public function sendContact(Request $request){
+        $request->validate([
+            'name' => 'required|string|max:100',
+            'email' => 'required|email|max:255',
+            'phone' => ['required', 'regex:/^[0-9+ ]{8,15}$/'],
+            'message' => 'required|string|min:10|max:1000',
+        ], [
+            'phone.regex' => 'Enter a phone number with 8 to 15 digits.',
+        ]);
+        
+        return redirect()->route('contact')->with('success', 'Thank you! Your message has been sent.');
+    }
 }
