@@ -7,8 +7,7 @@
     <div class="panel form-panel mx-auto">
         <h2 class="panel-title">Contact Us</h2>
 
-        {{-- Change the # to a route when the contact form can send messages --}}
-        <form action="#" method="POST">
+        <form action="{{ route('contact.send') }}" method="POST">
             @csrf
 
             <div class="mb-3">
